@@ -1,0 +1,2308 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المساعد التحليلي للدراسة | EDU-AI PRO</title>
+    <style>
+        /* ========================================
+           نظام التصميم الأساسي - Design System
+           ======================================== */
+        
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap');
+        
+        :root {
+            /* الألوان الأساسية - Primary Colors */
+            --primary-dark: #1a365d;
+            --primary-medium: #2c5282;
+            --primary-light: #4299e1;
+            --accent-cyan: #00bcd4;
+            --accent-cyan-light: #4dd0e1;
+            
+            /* ألوان الخلفية - Background Colors */
+            --bg-white: #ffffff;
+            --bg-light: #f8fafc;
+            --bg-gray: #f1f5f9;
+            --bg-dark: #0f172a;
+            
+            /* ألوان النص - Text Colors */
+            --text-primary: #1e293b;
+            --text-secondary: #475569;
+            --text-muted: #94a3b8;
+            --text-white: #ffffff;
+            
+            /* ألوان الحالة - Status Colors */
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --info: #3b82f6;
+            
+            /* المتغيرات الديناميكية */
+            --font-scale: 1;
+            --border-radius: 12px;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+            --shadow-md: 0 4px 12px rgba(0,0,0,0.1);
+            --shadow-lg: 0 8px 24px rgba(0,0,0,0.12);
+            --transition: all 0.3s ease;
+        }
+        
+        /* الوضع الليلي - Dark Mode */
+        [data-theme="dark"] {
+            --bg-white: #1e293b;
+            --bg-light: #0f172a;
+            --bg-gray: #334155;
+            --text-primary: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --text-muted: #64748b;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.3);
+            --shadow-md: 0 4px 12px rgba(0,0,0,0.4);
+            --shadow-lg: 0 8px 24px rgba(0,0,0,0.5);
+        }
+        
+        /* ========================================
+           الأساسيات - Base Styles
+           ======================================== */
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+            font-size: calc(16px * var(--font-scale));
+            line-height: 1.7;
+            background: var(--bg-light);
+            color: var(--text-primary);
+            min-height: 100vh;
+            transition: var(--transition);
+        }
+        
+        /* ========================================
+           الهيدر - Header
+           ======================================== */
+        
+        .header {
+            background: var(--bg-white);
+            border-bottom: 1px solid var(--bg-gray);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary-medium));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 800;
+        }
+        
+        .logo-text h1 {
+            font-size: calc(1.25rem * var(--font-scale));
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+        
+        .logo-text span {
+            font-size: calc(0.75rem * var(--font-scale));
+            color: var(--text-muted);
+        }
+        
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .control-btn {
+            padding: 0.5rem 1rem;
+            border: 2px solid var(--bg-gray);
+            background: var(--bg-white);
+            color: var(--text-secondary);
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: calc(0.875rem * var(--font-scale));
+            font-weight: 500;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .control-btn:hover {
+            border-color: var(--primary-light);
+            color: var(--primary-dark);
+        }
+        
+        .control-btn.active {
+            background: var(--primary-dark);
+            color: white;
+            border-color: var(--primary-dark);
+        }
+        
+        .font-controls {
+            display: flex;
+            gap: 0.25rem;
+        }
+        
+        .font-btn {
+            width: 36px;
+            height: 36px;
+            border: 2px solid var(--bg-gray);
+            background: var(--bg-white);
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 700;
+            color: var(--text-secondary);
+            transition: var(--transition);
+        }
+        
+        .font-btn:hover {
+            border-color: var(--primary-light);
+            color: var(--primary-dark);
+        }
+        
+        /* ========================================
+           التنقل - Navigation
+           ======================================== */
+        
+        .nav-tabs {
+            background: var(--bg-white);
+            border-bottom: 1px solid var(--bg-gray);
+            padding: 0 2rem;
+        }
+        
+        .nav-tabs-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            gap: 0.5rem;
+            overflow-x: auto;
+            padding: 0.5rem 0;
+        }
+        
+        .nav-tab {
+            padding: 0.75rem 1.5rem;
+            background: transparent;
+            border: none;
+            border-radius: 8px 8px 0 0;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: calc(0.9rem * var(--font-scale));
+            font-weight: 500;
+            color: var(--text-secondary);
+            white-space: nowrap;
+            transition: var(--transition);
+            position: relative;
+        }
+        
+        .nav-tab:hover {
+            background: var(--bg-gray);
+            color: var(--text-primary);
+        }
+        
+        .nav-tab.active {
+            background: var(--bg-light);
+            color: var(--primary-dark);
+            font-weight: 600;
+        }
+        
+        .nav-tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--primary-dark);
+            border-radius: 3px 3px 0 0;
+        }
+        
+        /* ========================================
+           المحتوى الرئيسي - Main Content
+           ======================================== */
+        
+        .main-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* ========================================
+           البطاقات - Cards
+           ======================================== */
+        
+        .card {
+            background: var(--bg-white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--bg-gray);
+            overflow: hidden;
+            transition: var(--transition);
+        }
+        
+        .card:hover {
+            box-shadow: var(--shadow-md);
+        }
+        
+        .card-header {
+            padding: 1.25rem 1.5rem;
+            border-bottom: 1px solid var(--bg-gray);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+        
+        .card-title {
+            font-size: calc(1.1rem * var(--font-scale));
+            font-weight: 600;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .card-body {
+            padding: 1.5rem;
+        }
+        
+        /* ========================================
+           شبكة الدرجات - Scores Grid
+           ======================================== */
+        
+        .scores-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1rem;
+        }
+        
+        .subject-card {
+            background: var(--bg-white);
+            border: 2px solid var(--bg-gray);
+            border-radius: var(--border-radius);
+            padding: 1.25rem;
+            transition: var(--transition);
+        }
+        
+        .subject-card:hover {
+            border-color: var(--primary-light);
+        }
+        
+        .subject-card.danger {
+            border-color: var(--danger);
+            background: rgba(239, 68, 68, 0.03);
+        }
+        
+        .subject-card.warning {
+            border-color: var(--warning);
+            background: rgba(245, 158, 11, 0.03);
+        }
+        
+        .subject-card.success {
+            border-color: var(--success);
+            background: rgba(16, 185, 129, 0.03);
+        }
+        
+        .subject-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+        
+        .subject-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+        
+        .subject-name {
+            font-weight: 600;
+            color: var(--text-primary);
+            font-size: calc(0.95rem * var(--font-scale));
+        }
+        
+        .subject-topics {
+            font-size: calc(0.75rem * var(--font-scale));
+            color: var(--text-muted);
+            margin-top: 0.25rem;
+        }
+        
+        .score-input-wrapper {
+            position: relative;
+        }
+        
+        .score-input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 2px solid var(--bg-gray);
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: calc(1rem * var(--font-scale));
+            font-weight: 600;
+            text-align: center;
+            transition: var(--transition);
+            background: var(--bg-white);
+            color: var(--text-primary);
+        }
+        
+        .score-input:focus {
+            outline: none;
+            border-color: var(--primary-light);
+        }
+        
+        .score-label {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: calc(0.75rem * var(--font-scale));
+            color: var(--text-muted);
+        }
+        
+        /* ========================================
+           زر التحليل - Analyze Button
+           ======================================== */
+        
+        .analyze-section {
+            text-align: center;
+            margin: 2rem 0;
+        }
+        
+        .analyze-btn {
+            padding: 1rem 3rem;
+            background: var(--primary-dark);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: calc(1.1rem * var(--font-scale));
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .analyze-btn:hover {
+            background: var(--primary-medium);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .analyze-btn:active {
+            transform: translateY(0);
+        }
+        
+        .analyze-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        /* ========================================
+           نتائج التحليل - Analysis Results
+           ======================================== */
+        
+        .results-section {
+            display: none;
+        }
+        
+        .results-section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        /* المهارات المعرفية - Cognitive Skills */
+        .skill-item {
+            margin-bottom: 1.25rem;
+        }
+        
+        .skill-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+        
+        .skill-name {
+            font-weight: 500;
+            color: var(--text-primary);
+            font-size: calc(0.9rem * var(--font-scale));
+        }
+        
+        .skill-value {
+            font-weight: 700;
+            color: var(--primary-dark);
+            font-size: calc(0.9rem * var(--font-scale));
+        }
+        
+        .skill-bar {
+            height: 10px;
+            background: var(--bg-gray);
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        
+        .skill-progress {
+            height: 100%;
+            border-radius: 5px;
+            transition: width 0.8s ease;
+        }
+        
+        .skill-progress.logic { background: var(--primary-dark); }
+        .skill-progress.language { background: var(--accent-cyan); }
+        .skill-progress.science { background: var(--success); }
+        .skill-progress.creative { background: var(--warning); }
+        
+        /* الروابط بين المواد - Cross Subject Links */
+        .connection-item {
+            padding: 1rem;
+            background: var(--bg-light);
+            border-radius: 8px;
+            margin-bottom: 0.75rem;
+            border-right: 4px solid var(--primary-dark);
+        }
+        
+        .connection-title {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+            font-size: calc(0.9rem * var(--font-scale));
+        }
+        
+        .connection-desc {
+            font-size: calc(0.85rem * var(--font-scale));
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+        
+        /* كبسولات الإنقاذ - Rescue Capsules */
+        .capsule-card {
+            background: var(--bg-white);
+            border: 2px solid var(--danger);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            margin-bottom: 1rem;
+        }
+        
+        .capsule-header {
+            background: rgba(239, 68, 68, 0.08);
+            padding: 1rem 1.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .capsule-subject {
+            font-weight: 600;
+            color: var(--danger);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .capsule-score {
+            background: var(--danger);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: calc(0.8rem * var(--font-scale));
+            font-weight: 600;
+        }
+        
+        .capsule-body {
+            padding: 1.25rem;
+        }
+        
+        .capsule-topics {
+            list-style: none;
+        }
+        
+        .capsule-topic {
+            padding: 0.75rem;
+            background: var(--bg-light);
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+        }
+        
+        .topic-icon {
+            color: var(--primary-dark);
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+        
+        .topic-content h4 {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.25rem;
+            font-size: calc(0.9rem * var(--font-scale));
+        }
+        
+        .topic-content p {
+            font-size: calc(0.8rem * var(--font-scale));
+            color: var(--text-secondary);
+        }
+        
+        /* ========================================
+           الجدول الدراسي - Study Schedule
+           ======================================== */
+        
+        .schedule-container {
+            overflow-x: auto;
+        }
+        
+        .schedule-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px;
+        }
+        
+        .schedule-table th,
+        .schedule-table td {
+            padding: 1rem;
+            text-align: center;
+            border: 1px solid var(--bg-gray);
+            font-size: calc(0.85rem * var(--font-scale));
+        }
+        
+        .schedule-table th {
+            background: var(--primary-dark);
+            color: white;
+            font-weight: 600;
+        }
+        
+        .schedule-table td {
+            background: var(--bg-white);
+        }
+        
+        .schedule-slot {
+            padding: 0.5rem;
+            border-radius: 6px;
+            font-weight: 500;
+        }
+        
+        .schedule-slot.priority-high {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger);
+            border: 1px solid var(--danger);
+        }
+        
+        .schedule-slot.priority-medium {
+            background: rgba(245, 158, 11, 0.1);
+            color: var(--warning);
+            border: 1px solid var(--warning);
+        }
+        
+        .schedule-slot.priority-low {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+            border: 1px solid var(--success);
+        }
+        
+        .schedule-slot.break {
+            background: var(--bg-gray);
+            color: var(--text-muted);
+        }
+        
+        /* ========================================
+           الإحصائيات - Statistics
+           ======================================== */
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            background: var(--bg-white);
+            border: 1px solid var(--bg-gray);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: calc(2.5rem * var(--font-scale));
+            font-weight: 700;
+            color: var(--primary-dark);
+            line-height: 1;
+        }
+        
+        .stat-label {
+            font-size: calc(0.85rem * var(--font-scale));
+            color: var(--text-secondary);
+            margin-top: 0.5rem;
+        }
+        
+        .stat-card.danger .stat-value { color: var(--danger); }
+        .stat-card.warning .stat-value { color: var(--warning); }
+        .stat-card.success .stat-value { color: var(--success); }
+        
+        /* ========================================
+           قاعدة المعرفة - Knowledge Base
+           ======================================== */
+        
+        .knowledge-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .knowledge-tab {
+            padding: 0.5rem 1rem;
+            background: var(--bg-gray);
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: calc(0.85rem * var(--font-scale));
+            font-weight: 500;
+            color: var(--text-secondary);
+            transition: var(--transition);
+        }
+        
+        .knowledge-tab:hover {
+            background: var(--primary-light);
+            color: white;
+        }
+        
+        .knowledge-tab.active {
+            background: var(--primary-dark);
+            color: white;
+        }
+        
+        .knowledge-content {
+            display: none;
+        }
+        
+        .knowledge-content.active {
+            display: block;
+        }
+        
+        .topic-card {
+            background: var(--bg-light);
+            border-radius: 8px;
+            padding: 1.25rem;
+            margin-bottom: 1rem;
+        }
+        
+        .topic-title {
+            font-weight: 600;
+            color: var(--primary-dark);
+            margin-bottom: 0.75rem;
+            font-size: calc(1rem * var(--font-scale));
+        }
+        
+        .topic-desc {
+            color: var(--text-secondary);
+            font-size: calc(0.9rem * var(--font-scale));
+            line-height: 1.8;
+        }
+        
+        /* ========================================
+           الفوتر - Footer
+           ======================================== */
+        
+        .footer {
+            background: var(--bg-white);
+            border-top: 1px solid var(--bg-gray);
+            padding: 2rem;
+            text-align: center;
+            margin-top: 2rem;
+        }
+        
+        .footer-text {
+            color: var(--text-muted);
+            font-size: calc(0.85rem * var(--font-scale));
+        }
+        
+        .footer-brand {
+            font-weight: 600;
+            color: var(--primary-dark);
+        }
+        
+        /* ========================================
+           التجاوب - Responsive
+           ======================================== */
+        
+        @media (max-width: 768px) {
+            .header {
+                padding: 1rem;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .nav-tabs {
+                padding: 0 1rem;
+            }
+            
+            .main-content {
+                padding: 1rem;
+            }
+            
+            .results-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .scores-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* ========================================
+           مكونات إضافية - Additional Components
+           ======================================== */
+        
+        .alert {
+            padding: 1rem 1.25rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+        }
+        
+        .alert-info {
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid var(--info);
+            color: var(--info);
+        }
+        
+        .alert-success {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid var(--success);
+            color: var(--success);
+        }
+        
+        .alert-warning {
+            background: rgba(245, 158, 11, 0.1);
+            border: 1px solid var(--warning);
+            color: var(--warning);
+        }
+        
+        .alert-danger {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid var(--danger);
+            color: var(--danger);
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: calc(0.75rem * var(--font-scale));
+            font-weight: 600;
+        }
+        
+        .badge-success { background: var(--success); color: white; }
+        .badge-warning { background: var(--warning); color: white; }
+        .badge-danger { background: var(--danger); color: white; }
+        .badge-info { background: var(--info); color: white; }
+        
+        .progress-ring {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto;
+        }
+        
+        .circular-chart {
+            display: block;
+            margin: 0 auto;
+            max-width: 100%;
+        }
+        
+        .circle-bg {
+            fill: none;
+            stroke: var(--bg-gray);
+            stroke-width: 3;
+        }
+        
+        .circle {
+            fill: none;
+            stroke-width: 3;
+            stroke-linecap: round;
+            animation: progress 1s ease-out forwards;
+        }
+        
+        @keyframes progress {
+            0% { stroke-dasharray: 0 100; }
+        }
+        
+        .percentage {
+            fill: var(--text-primary);
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.5em;
+            text-anchor: middle;
+            font-weight: 700;
+        }
+        
+        /* إخفاء scrollbar */
+        .nav-tabs-inner::-webkit-scrollbar {
+            height: 4px;
+        }
+        
+        .nav-tabs-inner::-webkit-scrollbar-track {
+            background: var(--bg-gray);
+        }
+        
+        .nav-tabs-inner::-webkit-scrollbar-thumb {
+            background: var(--primary-light);
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <!-- ========================================
+         الهيدر - Header Section
+         ======================================== -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">AI</div>
+                <div class="logo-text">
+                    <h1>المساعد التحليلي للدراسة</h1>
+                    <span>EDU-AI PRO | الصف الأول الثانوي - الترم الثاني 2026</span>
+                </div>
+            </div>
+            <div class="header-controls">
+                <div class="font-controls">
+                    <button class="font-btn" onclick="adjustFontSize(-0.1)" title="تصغير الخط">أ-</button>
+                    <button class="font-btn" onclick="adjustFontSize(0.1)" title="تكبير الخط">أ+</button>
+                </div>
+                <button class="control-btn" id="themeToggle" onclick="toggleTheme()">
+                    <span id="themeIcon">🌙</span>
+                    <span id="themeText">الوضع الليلي</span>
+                </button>
+            </div>
+        </div>
+    </header>
+    
+    <!-- ========================================
+         التنقل - Navigation Tabs
+         ======================================== -->
+    <nav class="nav-tabs">
+        <div class="nav-tabs-inner">
+            <button class="nav-tab active" onclick="showTab('input')">📊 إدخال الدرجات</button>
+            <button class="nav-tab" onclick="showTab('analysis')">🧠 التحليل الذكي</button>
+            <button class="nav-tab" onclick="showTab('schedule')">📅 الجدول الدراسي</button>
+            <button class="nav-tab" onclick="showTab('knowledge')">📚 قاعدة المعرفة</button>
+            <button class="nav-tab" onclick="showTab('about')">ℹ️ حول النظام</button>
+        </div>
+    </nav>
+    
+    <!-- ========================================
+         المحتوى الرئيسي - Main Content
+         ======================================== -->
+    <main class="main-content">
+        
+        <!-- تبويب إدخال الدرجات -->
+        <section id="tab-input" class="tab-content active">
+            <div class="card" style="margin-bottom: 1.5rem;">
+                <div class="card-header">
+                    <h2 class="card-title">📝 أدخل درجاتك في المواد العشرة</h2>
+                    <span class="badge badge-info">10 مواد</span>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-info">
+                        <span>💡</span>
+                        <div>أدخل درجاتك من 0 إلى 100 في كل مادة. سيقوم النظام بتحليل نقاط القوة والضعف وإنشاء خطة دراسية مخصصة لك.</div>
+                    </div>
+                    
+                    <div class="scores-grid" id="scoresGrid">
+                        <!-- سيتم إنشاؤها ديناميكياً -->
+                    </div>
+                </div>
+            </div>
+            
+            <div class="analyze-section">
+                <button class="analyze-btn" id="analyzeBtn" onclick="performAnalysis()">
+                    <span>🔍</span>
+                    <span>تحليل الدرجات وإنشاء الخطة</span>
+                </button>
+            </div>
+        </section>
+        
+        <!-- تبويب التحليل الذكي -->
+        <section id="tab-analysis" class="tab-content">
+            <div id="noAnalysis" class="card">
+                <div class="card-body" style="text-align: center; padding: 3rem;">
+                    <div style="font-size: 4rem; margin-bottom: 1rem;">📊</div>
+                    <h3 style="margin-bottom: 0.5rem;">لم يتم التحليل بعد</h3>
+                    <p style="color: var(--text-muted);">يرجى إدخال درجاتك أولاً ثم الضغط على زر التحليل</p>
+                </div>
+            </div>
+            
+            <div id="analysisResults" class="results-section">
+                <!-- الإحصائيات العامة -->
+                <div class="stats-grid" id="statsGrid"></div>
+                
+                <div class="results-grid">
+                    <!-- المهارات المعرفية -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">🧠 المهارات المعرفية</h3>
+                        </div>
+                        <div class="card-body" id="skillsContainer"></div>
+                    </div>
+                    
+                    <!-- الروابط بين المواد -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">🔗 التحليل الترابطي</h3>
+                        </div>
+                        <div class="card-body" id="connectionsContainer"></div>
+                    </div>
+                </div>
+                
+                <!-- كبسولات الإنقاذ -->
+                <div class="card" style="margin-top: 1.5rem;">
+                    <div class="card-header">
+                        <h3 class="card-title">🚨 كبسولات الإنقاذ الدراسية</h3>
+                        <span class="badge badge-danger" id="rescueCount">0 مواد</span>
+                    </div>
+                    <div class="card-body" id="rescueContainer">
+                        <div class="alert alert-success">
+                            <span>✅</span>
+                            <div>ممتاز! جميع درجاتك فوق 65. استمر في التفوق!</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- تبويب الجدول الدراسي -->
+        <section id="tab-schedule" class="tab-content">
+            <div id="noSchedule" class="card">
+                <div class="card-body" style="text-align: center; padding: 3rem;">
+                    <div style="font-size: 4rem; margin-bottom: 1rem;">📅</div>
+                    <h3 style="margin-bottom: 0.5rem;">لم يتم إنشاء الجدول بعد</h3>
+                    <p style="color: var(--text-muted);">يرجى تحليل درجاتك أولاً لإنشاء جدول دراسي مخصص</p>
+                </div>
+            </div>
+            
+            <div id="scheduleResults" class="results-section">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">📅 خطة الـ 48 ساعة المكثفة</h3>
+                        <span class="badge badge-info">مخصصة حسب نقاط ضعفك</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="alert alert-warning">
+                            <span>⚡</span>
+                            <div>هذا الجدول مُصمم خصيصاً بناءً على تحليل درجاتك. المواد ذات الأولوية العالية (الحمراء) تحتاج اهتماماً أكبر.</div>
+                        </div>
+                        <div class="schedule-container" id="scheduleContainer"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- تبويب قاعدة المعرفة -->
+        <section id="tab-knowledge" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">📚 قاعدة المعرفة التفاعلية</h3>
+                </div>
+                <div class="card-body">
+                    <div class="knowledge-tabs" id="knowledgeTabs"></div>
+                    <div id="knowledgeContent"></div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- تبويب حول النظام -->
+        <section id="tab-about" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">ℹ️ حول نظام EDU-AI PRO</h3>
+                </div>
+                <div class="card-body">
+                    <div class="topic-card">
+                        <h4 class="topic-title">🎯 الهدف من النظام</h4>
+                        <p class="topic-desc">
+                            نظام المساعد التحليلي للدراسة هو أداة تعليمية ذكية مصممة خصيصاً لطلاب الصف الأول الثانوي في مصر.
+                            يستخدم النظام خوارزميات استدلالية (Heuristic Algorithms) لتحليل أداء الطالب وتقديم توصيات مخصصة.
+                        </p>
+                    </div>
+                    
+                    <div class="topic-card">
+                        <h4 class="topic-title">🧠 آلية عمل الذكاء الاصطناعي</h4>
+                        <p class="topic-desc">
+                            <strong>1. محرك الاستدلال:</strong> يربط الدرجات بالمهارات المعرفية (المنطق، اللغة، العلوم).<br>
+                            <strong>2. التحليل الترابطي:</strong> يكتشف العلاقات بين المواد المختلفة.<br>
+                            <strong>3. نظام الإنقاذ:</strong> يُولّد كبسولات دراسية للمواد الضعيفة.<br>
+                            <strong>4. مخطط الدراسة:</strong> ينشئ جدول 48 ساعة بناءً على الأولويات.
+                        </p>
+                    </div>
+                    
+                    <div class="topic-card">
+                        <h4 class="topic-title">🏆 المسابقة الوطنية للبرمجة والذكاء الاصطناعي</h4>
+                        <p class="topic-desc">
+                            هذا المشروع مُقدّم ضمن المسابقة الوطنية للبرمجة والذكاء الاصطناعي 2026.
+                            يهدف إلى تقديم حل عملي لمشكلة التعليم الشخصي باستخدام التقنيات الحديثة.
+                        </p>
+                    </div>
+                    
+                    <div class="topic-card">
+                        <h4 class="topic-title">⚙️ المميزات التقنية</h4>
+                        <p class="topic-desc">
+                            • واجهة عربية احترافية مع دعم RTL<br>
+                            • وضع ليلي لراحة العين<br>
+                            • تحكم في حجم الخط لسهولة الوصول<br>
+                            • عمل بدون اتصال بالإنترنت<br>
+                            • تصميم متجاوب مع جميع الأجهزة
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- ========================================
+         الفوتر - Footer
+         ======================================== -->
+    <footer class="footer">
+        <p class="footer-text">
+            <span class="footer-brand">EDU-AI PRO</span> | المساعد التحليلي للدراسة
+            <br>المسابقة الوطنية للبرمجة والذكاء الاصطناعي 2026
+        </p>
+    </footer>
+
+    <!-- ========================================
+         JavaScript - منطق الذكاء الاصطناعي
+         ======================================== -->
+    <script>
+        /**
+         * ═══════════════════════════════════════════════════════════════════════════
+         * نظام المساعد التحليلي للدراسة | EDU-AI PRO
+         * ═══════════════════════════════════════════════════════════════════════════
+         * 
+         * هذا الملف يحتوي على المنطق الأساسي للذكاء الاصطناعي المستخدم في التحليل
+         * 
+         * [عملية التفكير الذكي - AI Thinking Process]
+         * 
+         * 1. جمع البيانات: استقبال درجات الطالب في المواد العشرة
+         * 2. التحليل الاستدلالي: تطبيق خوارزميات Heuristic لربط الدرجات بالمهارات
+         * 3. اكتشاف الأنماط: تحليل العلاقات الترابطية بين المواد
+         * 4. توليد التوصيات: إنشاء كبسولات إنقاذ مخصصة
+         * 5. التخطيط الذكي: بناء جدول دراسي محسّن
+         * 
+         * ═══════════════════════════════════════════════════════════════════════════
+         */
+
+        // ========================================
+        // قاعدة بيانات المواد الدراسية
+        // Knowledge Base - Subject Database
+        // ========================================
+        
+        /**
+         * [توضيح عملية التفكير]
+         * نبدأ بتعريف هيكل البيانات الأساسي الذي يحتوي على:
+         * - معلومات كل مادة (الاسم، الأيقونة، اللون)
+         * - الموضوعات الرئيسية في كل مادة
+         * - المهارات المعرفية المرتبطة بكل مادة
+         * 
+         * هذا الهيكل يُمكّن الخوارزمية من فهم طبيعة كل مادة
+         * وربطها بالمهارات المناسبة
+         */
+        const SUBJECTS_DATABASE = {
+            arabic: {
+                id: 'arabic',
+                name: 'اللغة العربية',
+                icon: '📖',
+                color: '#4299e1',
+                // المهارات المعرفية المرتبطة بهذه المادة
+                cognitiveWeights: { logic: 0.2, language: 0.7, science: 0.05, creative: 0.05 },
+                topics: [
+                    {
+                        title: 'الاستثناء',
+                        description: 'إخراج ما بعد إلا أو إحدى أخواتها من حكم ما قبلها. أدواته: إلا، غير، سوى، خلا، عدا، حاشا.'
+                    },
+                    {
+                        title: 'المقصور والمنقوص والممدود',
+                        description: 'المقصور: اسم معرب آخره ألف لازمة. المنقوص: اسم معرب آخره ياء لازمة. الممدود: اسم معرب آخره همزة قبلها ألف زائدة.'
+                    },
+                    {
+                        title: 'المجاز المرسل',
+                        description: 'استعمال اللفظ في غير ما وُضع له لعلاقة غير المشابهة مع قرينة مانعة. علاقاته: السببية، المسببية، الجزئية، الكلية، المحلية، الحالية.'
+                    },
+                    {
+                        title: 'نهضة الشعر العربي الحديث',
+                        description: 'حركة الإحياء والبعث على يد البارودي وأحمد شوقي وحافظ إبراهيم. العودة إلى الأصالة مع التجديد في المضامين.'
+                    }
+                ]
+            },
+            
+            science: {
+                id: 'science',
+                name: 'العلوم المتكاملة',
+                icon: '🔬',
+                color: '#10b981',
+                cognitiveWeights: { logic: 0.3, language: 0.1, science: 0.55, creative: 0.05 },
+                topics: [
+                    {
+                        title: 'انتقال الطاقة في النظام البيئي',
+                        description: 'السلاسل والشبكات الغذائية، مستويات التغذية، الأهرامات البيئية. كفاءة نقل الطاقة بين المستويات الغذائية.'
+                    },
+                    {
+                        title: 'الأيض (التمثيل الغذائي)',
+                        description: 'البناء الضوئي: تحويل الطاقة الضوئية إلى كيميائية. التنفس الخلوي: أكسدة الجلوكوز وإنتاج ATP. التخمر اللبني والكحولي.'
+                    },
+                    {
+                        title: 'كيمياء الحرارة (الثيرموديناميكا)',
+                        description: 'التفاعلات الطاردة والماصة للحرارة، المحتوى الحراري، قانون هس، حرارة التكوين القياسية.'
+                    },
+                    {
+                        title: 'النقل في النبات',
+                        description: 'الخاصية الأسموزية والشعرية، صعود العصارة النيئة، نظرية التماسك والتلاصق، ضغط الجذر.'
+                    }
+                ]
+            },
+            
+            math: {
+                id: 'math',
+                name: 'الرياضيات',
+                icon: '📐',
+                color: '#8b5cf6',
+                cognitiveWeights: { logic: 0.7, language: 0.05, science: 0.2, creative: 0.05 },
+                topics: [
+                    {
+                        title: 'المصفوفات',
+                        description: 'تعريف المصفوفة، أنواعها، العمليات على المصفوفات (الجمع، الطرح، الضرب). المصفوفة المحايدة والمنعكسة.'
+                    },
+                    {
+                        title: 'المحددات',
+                        description: 'حساب محددات المصفوفات 2×2 و 3×3، خواص المحددات، استخدام المحددات في حل المعادلات (قاعدة كرامر).'
+                    },
+                    {
+                        title: 'المتجهات',
+                        description: 'تمثيل المتجهات، العمليات على المتجهات، حاصل الضرب القياسي والاتجاهي، تطبيقات هندسية.'
+                    },
+                    {
+                        title: 'حساب المثلثات والهندسة التحليلية',
+                        description: 'الدوال المثلثية، معادلة الخط المستقيم والدائرة، المسافة بين نقطتين، ميل الخط المستقيم.'
+                    }
+                ]
+            },
+            
+            programming: {
+                id: 'programming',
+                name: 'البرمجة والذكاء الاصطناعي',
+                icon: '💻',
+                color: '#06b6d4',
+                cognitiveWeights: { logic: 0.65, language: 0.1, science: 0.15, creative: 0.1 },
+                topics: [
+                    {
+                        title: 'شبكات الكمبيوتر وDNS',
+                        description: 'بروتوكولات الشبكة TCP/IP، نظام أسماء النطاقات DNS، عناوين IP، الشبكات المحلية والواسعة.'
+                    },
+                    {
+                        title: 'قواعد البيانات',
+                        description: 'مفهوم قواعد البيانات العلائقية، الجداول والعلاقات، لغة SQL الأساسية، تصميم قواعد البيانات.'
+                    },
+                    {
+                        title: 'الأمن السيبراني',
+                        description: 'التشفير وأنواعه، الهجمات الإلكترونية (Phishing, Malware)، حماية البيانات، كلمات المرور القوية.'
+                    },
+                    {
+                        title: 'أساسيات التعلم الآلي',
+                        description: 'مفهوم الذكاء الاصطناعي، التعلم الموجه وغير الموجه، الشبكات العصبية البسيطة، تطبيقات عملية.'
+                    }
+                ]
+            },
+            
+            philosophy: {
+                id: 'philosophy',
+                name: 'الفلسفة والمنطق',
+                icon: '🤔',
+                color: '#f59e0b',
+                cognitiveWeights: { logic: 0.5, language: 0.2, science: 0.1, creative: 0.2 },
+                topics: [
+                    {
+                        title: 'التفكير العلمي',
+                        description: 'خصائص التفكير العلمي، المنهج التجريبي، الموضوعية والنسبية، الاستقراء والاستنباط.'
+                    },
+                    {
+                        title: 'التفكير الناقد',
+                        description: 'مهارات التفكير الناقد، تحليل الحجج، اكتشاف المغالطات المنطقية، التمييز بين الرأي والحقيقة.'
+                    },
+                    {
+                        title: 'التفكير الإبداعي',
+                        description: 'خصائص التفكير الإبداعي، العصف الذهني، التفكير الجانبي، حل المشكلات بطرق مبتكرة.'
+                    }
+                ]
+            },
+            
+            history: {
+                id: 'history',
+                name: 'التاريخ',
+                icon: '🏛️',
+                color: '#ef4444',
+                cognitiveWeights: { logic: 0.15, language: 0.35, science: 0.1, creative: 0.4 },
+                topics: [
+                    {
+                        title: 'حضارة بلاد العراق وفينيقيا',
+                        description: 'السومريون والبابليون والآشوريون، اختراع الكتابة المسمارية، شريعة حمورابي. الفينيقيون واختراع الأبجدية.'
+                    },
+                    {
+                        title: 'حضارة اليونان والرومان',
+                        description: 'الديمقراطية الأثينية، الفلسفة اليونانية، الإمبراطورية الرومانية، النظام الجمهوري والإمبراطوري.'
+                    },
+                    {
+                        title: 'مصر في العصر البطلمي',
+                        description: 'الإسكندر الأكبر وتأسيس الإسكندرية، البطالمة في مصر، مكتبة الإسكندرية، العلاقة مع روما.'
+                    }
+                ]
+            },
+            
+            english: {
+                id: 'english',
+                name: 'اللغة الإنجليزية',
+                icon: '🇬🇧',
+                color: '#3b82f6',
+                cognitiveWeights: { logic: 0.15, language: 0.7, science: 0.05, creative: 0.1 },
+                topics: [
+                    {
+                        title: 'Health and Safety',
+                        description: 'Vocabulary related to health, safety measures, first aid, healthy lifestyle choices, and medical emergencies.'
+                    },
+                    {
+                        title: 'Robots and AI',
+                        description: 'Technology vocabulary, describing machines, future predictions with will/going to, passive voice with technology.'
+                    },
+                    {
+                        title: 'Adventure',
+                        description: 'Narrative tenses, adventure vocabulary, expressing excitement and fear, past continuous vs past simple.'
+                    },
+                    {
+                        title: 'Treasure Island',
+                        description: 'Classic literature, character analysis, plot summary, themes of adventure and morality.'
+                    }
+                ]
+            },
+            
+            french: {
+                id: 'french',
+                name: 'اللغة الفرنسية',
+                icon: '🇫🇷',
+                color: '#ec4899',
+                cognitiveWeights: { logic: 0.15, language: 0.7, science: 0.05, creative: 0.1 },
+                topics: [
+                    {
+                        title: 'وصف المدرسة',
+                        description: 'Le vocabulaire de l\'école, les salles de classe, les matières scolaires, prépositions de lieu.'
+                    },
+                    {
+                        title: 'الساعة والجدول الدراسي',
+                        description: 'Quelle heure est-il? L\'emploi du temps, les jours de la semaine, les moments de la journée.'
+                    },
+                    {
+                        title: 'صفات الملكية',
+                        description: 'Les adjectifs possessifs (mon, ma, mes, ton, ta, tes...), accord avec le nom possédé.'
+                    },
+                    {
+                        title: 'وصف الأشخاص',
+                        description: 'La description physique et morale, les adjectifs qualificatifs, le verbe être et avoir.'
+                    }
+                ]
+            },
+            
+            islamicStudies: {
+                id: 'islamicStudies',
+                name: 'التربية الدينية الإسلامية',
+                icon: '🕌',
+                color: '#059669',
+                cognitiveWeights: { logic: 0.2, language: 0.3, science: 0.05, creative: 0.45 },
+                topics: [
+                    {
+                        title: 'سورة الروم',
+                        description: 'تفسير سورة الروم، آيات الكونية، قدرة الله في الخلق، البعث والنشور، علامات قيام الساعة.'
+                    },
+                    {
+                        title: 'طلب العلم',
+                        description: 'فضل طلب العلم في الإسلام، آداب طالب العلم، العلم النافع، دور العلماء في المجتمع.'
+                    },
+                    {
+                        title: 'الإيمان باليوم الآخر',
+                        description: 'علامات الساعة، البعث والحساب، الجنة والنار، أثر الإيمان باليوم الآخر على السلوك.'
+                    },
+                    {
+                        title: 'فقه الزكاة',
+                        description: 'شروط وجوب الزكاة، مصارف الزكاة الثمانية، نصاب الزكاة، زكاة الفطر، الحكمة من الزكاة.'
+                    }
+                ]
+            },
+            
+            christianStudies: {
+                id: 'christianStudies',
+                name: 'التربية الدينية المسيحية',
+                icon: '⛪',
+                color: '#7c3aed',
+                cognitiveWeights: { logic: 0.2, language: 0.3, science: 0.05, creative: 0.45 },
+                topics: [
+                    {
+                        title: 'الإيمان بالله الواحد',
+                        description: 'عقيدة التوحيد، صفات الله، الثالوث الأقدس، الإيمان المسيحي الأساسي.'
+                    },
+                    {
+                        title: 'الكنيسة والأسرار المقدسة',
+                        description: 'الأسرار السبعة، المعمودية، الإفخارستيا، دور الكنيسة في حياة المؤمن.'
+                    },
+                    {
+                        title: 'القيم الأخلاقية المسيحية',
+                        description: 'المحبة والتسامح، الوصايا العشر، تعاليم السيد المسيح، الفضائل المسيحية.'
+                    }
+                ]
+            }
+        };
+
+        // ========================================
+        // متغيرات الحالة العامة
+        // Global State Variables
+        // ========================================
+        
+        /**
+         * [توضيح عملية التفكير]
+         * نحتفظ بحالة التطبيق في كائن مركزي
+         * هذا يُسهّل تتبع التغييرات وتحديث الواجهة
+         */
+        let appState = {
+            scores: {},           // درجات المواد المُدخلة
+            analyzed: false,      // هل تم التحليل؟
+            currentTheme: 'light', // الوضع الحالي (فاتح/داكن)
+            fontScale: 1,         // مقياس حجم الخط
+            analysisResults: null // نتائج التحليل المُخزّنة
+        };
+
+        // ========================================
+        // تهيئة التطبيق
+        // Application Initialization
+        // ========================================
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            /**
+             * [عملية التفكير - Initialization]
+             * عند تحميل الصفحة:
+             * 1. إنشاء بطاقات إدخال الدرجات ديناميكياً
+             * 2. إنشاء تبويبات قاعدة المعرفة
+             * 3. استرجاع الإعدادات المحفوظة (إن وجدت)
+             */
+            initializeScoresGrid();
+            initializeKnowledgeBase();
+            loadSavedState();
+        });
+
+        /**
+         * ═══════════════════════════════════════════════════════════════════════════
+         * إنشاء شبكة إدخال الدرجات
+         * Initialize Scores Input Grid
+         * ═══════════════════════════════════════════════════════════════════════════
+         */
+        function initializeScoresGrid() {
+            const grid = document.getElementById('scoresGrid');
+            grid.innerHTML = '';
+            
+            // المرور على جميع المواد وإنشاء بطاقة لكل مادة
+            Object.values(SUBJECTS_DATABASE).forEach(subject => {
+                const card = document.createElement('div');
+                card.className = 'subject-card';
+                card.id = `card-${subject.id}`;
+                
+                // إنشاء محتوى البطاقة
+                card.innerHTML = `
+                    <div class="subject-header">
+                        <div class="subject-icon" style="background: ${subject.color}15; color: ${subject.color};">
+                            ${subject.icon}
+                        </div>
+                        <div>
+                            <div class="subject-name">${subject.name}</div>
+                            <div class="subject-topics">${subject.topics.length} موضوعات</div>
+                        </div>
+                    </div>
+                    <div class="score-input-wrapper">
+                        <input type="number" 
+                               class="score-input" 
+                               id="score-${subject.id}"
+                               min="0" 
+                               max="100" 
+                               placeholder="أدخل الدرجة"
+                               oninput="updateScoreVisual('${subject.id}', this.value)">
+                        <span class="score-label">/ 100</span>
+                    </div>
+                `;
+                
+                grid.appendChild(card);
+            });
+        }
+
+        /**
+         * ═══════════════════════════════════════════════════════════════════════════
+         * تحديث المظهر البصري عند إدخال الدرجة
+         * Update Visual Feedback on Score Input
+         * ═══════════════════════════════════════════════════════════════════════════
+         */
+        function updateScoreVisual(subjectId, value) {
+            /**
+             * [عملية التفكير - Visual Feedback]
+             * نُطبّق خوارزمية بسيطة لتلوين البطاقة:
+             * - أحمر: درجة < 50 (خطر)
+             * - برتقالي: درجة 50-64 (تحذير)
+             * - أخضر: درجة >= 65 (جيد)
+             */
+            const card = document.getElementById(`card-${subjectId}`);
+            const score = parseInt(value) || 0;
+            
+            // إزالة جميع الفئات السابقة
+            card.classList.remove('danger', 'warning', 'success');
+            
+            // تطبيق الفئة المناسبة
+            if (score > 0) {
+                if (score < 50) {
+                    card.classList.add('danger');
+                } else if (score < 65) {
+                    card.classList.add('warning');
+                } else {
+                    card.classList.add('success');
+                }
+            }
+            
+            // تحديث حالة التطبيق
+            appState.scores[subjectId] = score;
+        }
+
+        /**
+         * ═══════════════════════════════════════════════════════════════════════════
+         * محرك الاستدلال - Heuristic Engine
+         * ═══════════════════════════════════════════════════════════════════════════
+         * 
+         * [عملية التفكير المتقدمة - Advanced AI Thinking]
+         * 
+         * هذه الدالة هي قلب النظام الذكي. تقوم بـ:
+         * 1. ربط درجات المواد بالمهارات المعرفية باستخدام أوزان محددة مسبقاً
+         * 2. حساب مستوى كل مهارة بناءً على جميع المواد
+         * 3. اكتشاف الأنماط والعلاقات بين المواد
+         * 
+         * الخوارزمية المستخدمة: Weighted Average Heuristic
+         * حيث كل مادة لها أوزان مختلفة لكل مهارة معرفية
+         */
+        function calculateCognitiveSkills(scores) {
+            // المهارات المعرفية الأربع
+            const skills = {
+                logic: { total: 0, weight: 0, name: 'التفكير المنطقي', color: 'logic' },
+                language: { total: 0, weight: 0, name: 'المهارات اللغوية', color: 'language' },
+                science: { total: 0, weight: 0, name: 'الاستيعاب العلمي', color: 'science' },
+                creative: { total: 0, weight: 0, name: 'التفكير الإبداعي', color: 'creative' }
+            };
+            
+            /**
+             * [خطوة التفكير 1: تجميع البيانات المرجحة]
+             * نمر على كل مادة ونُضيف درجتها مضروبة في وزنها لكل مهارة
+             * مثال: الرياضيات تُسهم بـ 70% في المنطق، 5% في اللغة، إلخ
+             */
+            Object.keys(scores).forEach(subjectId => {
+                const subject = SUBJECTS_DATABASE[subjectId];
+                if (!subject || !scores[subjectId]) return;
+                
+                const score = scores[subjectId];
+                const weights = subject.cognitiveWeights;
+                
+                // إضافة المساهمة المرجحة لكل مهارة
+                Object.keys(weights).forEach(skillKey => {
+                    skills[skillKey].total += score * weights[skillKey];
+                    skills[skillKey].weight += weights[skillKey];
+                });
+            });
+            
+            /**
+             * [خطوة التفكير 2: حساب المتوسط المرجح]
+             * نقسم المجموع على مجموع الأوزان للحصول على المتوسط المرجح
+             */
+            const results = {};
+            Object.keys(skills).forEach(skillKey => {
+                if (skills[skillKey].weight > 0) {
+                    results[skillKey] = {
+                        value: Math.round(skills[skillKey].total / skills[skillKey].weight),
+                        name: skills[skillKey].name,
+                        color: skills[skillKey].color
+                    };
+                }
+            });
+            
+            return results;
+        }
+
+        /**
+         * ═══════════════════════════════════════════════════════════════════════════
+         * التحليل الترابطي بين المواد
+         * Cross-Subject Analysis Engine
+         * ═══════════════════════════════════════════════════════════════════════════
+         * 
+         * [عملية التفكير - Pattern Recognition]
+         * 
+         * هذه الدالة تكتشف العلاقات المنطقية بين المواد:
+         * - ضعف الفلسفة → يؤثر على البرمجة (كلاهما يعتمد على المنطق)
+         * - قوة الرياضيات → تُحسّن العلوم (الحسابات العلمية)
+         * - ضعف اللغات → يؤثر على فهم المسائل
+         */
+        function analyzeSubjectConnections(scores) {
+            const connections = [];
+            
+            /**
+             * [قاعدة 1: ربط الفلسفة بالبرمجة]
+             * المنطق الفلسفي أساس للتفكير البرمجي
+             */
+            if (scores.philosophy && scores.programming) {
+                const philScore = scores.philosophy;
+                const progScore = scores.programming;
+                
+                if (philScore < 60 && progScore < 60) {
+                    connections.push({
+                        title: 'ارتباط الفلسفة بالبرمجة',
+                        description: `ضعف التفكير المنطقي في الفلسفة (${philScore}%) يؤثر على مهارات البرمجة (${progScore}%). ننصح بتقوية مهارات التفكير الناقد أولاً.`,
+                        type: 'warning'
+                    });
+                } else if (philScore >= 70 && progScore >= 70) {
+                    connections.push({
+                        title: 'تميز في التفكير المنطقي',
+                        description: `تفوقك في الفلسفة (${philScore}%) يدعم أداءك في البرمجة (${progScore}%). استمر في تطوير مهارات حل المشكلات.`,
+                        type: 'success'
+                    });
+                }
+            }
+            
+            /**
+             * [قاعدة 2: ربط الرياضيات بالعلوم]
+             * المهارات الحسابية أساسية للعلوم
+             */
+            if (scores.math && scores.science) {
+                const mathScore = scores.math;
+                const sciScore = scores.science;
+                
+                if (mathScore < 60 && sciScore < 70) {
+                    connections.push({
+                        title: 'تأثير الرياضيات على العلوم',
+                        description: `ضعف الرياضيات (${mathScore}%) يُصعّب الحسابات العلمية في العلوم (${sciScore}%). ركّز على حل المعادلات أولاً.`,
+                        type: 'warning'
+                    });
+                } else if (mathScore >= 75) {
+                    connections.push({
+                        title: 'قوة الأساس الرياضي',
+                        description: `تفوقك في الرياضيات (${mathScore}%) يُمكنك من التعامل مع الحسابات العلمية بسهولة.`,
+                        type: 'success'
+                    });
+                }
+            }
+            
+            /**
+             * [قاعدة 3: اللغة العربية وفهم المسائل]
+             * القدرة اللغوية تؤثر على فهم جميع المواد
+             */
+            if (scores.arabic) {
+                const arabicScore = scores.arabic;
+                
+                if (arabicScore < 55) {
+                    connections.push({
+                        title: 'تأثير اللغة على الفهم العام',
+                        description: `ضعف اللغة العربية (${arabicScore}%) قد يؤثر على فهم نصوص الأسئلة في جميع المواد. اهتم بالقراءة والفهم.`,
+                        type: 'danger'
+                    });
+                }
+            }
+            
+            /**
+             * [قاعدة 4: اللغات الأجنبية]
+             * ارتباط بين الإنجليزية والفرنسية
+             */
+            if (scores.english && scores.french) {
+                const engScore = scores.english;
+                const frScore = scores.french;
+                
+                if (Math.abs(engScore - frScore) > 25) {
+                    const stronger = engScore > frScore ? 'الإنجليزية' : 'الفرنسية';
+                    const weaker = engScore > frScore ? 'الفرنسية' : 'الإنجليزية';
+                    connections.push({
+                        title: 'فجوة بين اللغات الأجنبية',
+                        description: `تفوقك في ${stronger} لا ينعكس على ${weaker}. طبّق نفس استراتيجيات التعلم في اللغتين.`,
+                        type: 'info'
+                    });
+                }
+            }
+            
+            /**
+             * [قاعدة 5: التاريخ والتفكير النقدي]
+             */
+            if (scores.history && scores.philosophy) {
+                if (scores.history >= 70 && scores.philosophy < 60) {
+                    connections.push({
+                        title: 'فرصة لتحسين الفلسفة',
+                        description: `قدرتك على فهم السياقات التاريخية (${scores.history}%) يمكن أن تساعدك في فهم تطور الأفكار الفلسفية.`,
+                        type: 'info'
+                    });
+                }
+            }
+            
+            // إذا لم نجد روابط محددة، نُضيف رسالة عامة
+            if (connections.length === 0) {
+                connections.push({
+                    title: 'تحليل عام',
+                    description: 'درجاتك متوازنة نسبياً. استمر في المراجعة المنتظمة لجميع المواد.',
+                    type: 'info'
+                });
+            }
+            
+            return connections;
+        }
+
+        /**
+         * ═══════════════════════════════════════════════════════════════════════════
+         * نظام كبسولات الإنقاذ الديناميكي
+         * Dynamic Rescue Capsules System
+         * ═══════════════════════════════════════════════════════════════════════════
+         * 
+         * [عملية التفكير - Adaptive Learning]
+         * 
+         * هذا النظام يُنشئ كبسولات دراسية مخصصة للمواد الضعيفة (< 65)
+         * كل كبسولة تحتوي على:
+         * - الموضوعات الأساسية للمراجعة
+         * - نصائح مخصصة حسب طبيعة المادة
+         * - أولوية المراجعة
+         */
+        function generateRescueCapsules(scores) {
+            const capsules = [];
+            
+            Object.keys(scores).forEach(subjectId => {
+                const score = scores[subjectId];
+                const subject = SUBJECTS_DATABASE[subjectId];
+                
+                // فقط المواد تحت 65
+                if (score && score < 65 && subject) {
+                    /**
+                     * [حساب أولوية الإنقاذ]
+                     * كلما انخفضت الدرجة، زادت الأولوية
+                     * نستخدم صيغة: priority = 100 - score
+                     */
+                    const priority = 100 - score;
+                    
+                    capsules.push({
+                        subject: subject,
+                        score: score,
+                        priority: priority,
+                        urgency: score < 50 ? 'critical' : 'warning',
+                        topics: subject.topics.map(topic => ({
+                            ...topic,
+                            // إنشاء نصيحة مخصصة لكل موضوع
+                            advice: generateTopicAdvice(topic, score)
+                        }))
+                    });
+                }
+            });
+            
+            // ترتيب حسب الأولوية (الأضعف أولاً)
+            capsules.sort((a, b) => b.priority - a.priority);
+            
+            return capsules;
+        }
+
+        /**
+         * إنشاء نصيحة مخصصة لكل موضوع
+         */
+        function generateTopicAdvice(topic, score) {
+            if (score < 40) {
+                return 'ابدأ من الصفر. راجع الشرح الأساسي قبل حل التمارين.';
+            } else if (score < 55) {
+                return 'ركّز على فهم المفاهيم الأساسية ثم حل أمثلة بسيطة.';
+            } else {
+                return 'أنت قريب من النجاح. حل تمارين متنوعة لتثبيت المعلومات.';
+            }
+        }
+
+        /**
+         * ═══════════════════════════════════════════════════════════════════════════
+         * مولّد الجدول الدراسي الذكي - 48 ساعة
+         * Smart Study Schedule Generator - 48 Hours
+         * ═══════════════════════════════════════════════════════════════════════════
+         * 
+         * [عملية التفكير - Algorithmic Planning]
+         * 
+         * الخوارزمية:
+         * 1. تحديد المواد الضعيفة وترتيبها حسب الأولوية
+         * 2. توزيع الوقت بنسب تتناسب عكسياً مع الدرجات
+         * 3. إدراج فترات راحة لتحسين الاستيعاب
+         * 4. تنويع المواد لمنع الملل
+         */
+        function generateStudySchedule(scores) {
+            // تصنيف المواد حسب الأولوية
+            const prioritized = [];
+            
+            Object.keys(scores).forEach(subjectId => {
+                const score = scores[subjectId];
+                const subject = SUBJECTS_DATABASE[subjectId];
+                
+                if (score && subject) {
+                    prioritized.push({
+                        id: subjectId,
+                        name: subject.name,
+                        icon: subject.icon,
+                        score: score,
+                        // حساب الأولوية: المواد الأضعف تأخذ أولوية أعلى
+                        priority: score < 50 ? 'high' : score < 65 ? 'medium' : 'low',
+                        // حساب نسبة الوقت المطلوب
+                        timeWeight: Math.max(1, Math.ceil((100 - score) / 20))
+                    });
+                }
+            });
+            
+            // ترتيب حسب الدرجة (الأضعف أولاً)
+            prioritized.sort((a, b) => a.score - b.score);
+            
+            /**
+             * [بناء جدول 48 ساعة]
+             * نقسم على يومين: 6 فترات دراسية في اليوم
+             * كل فترة: ساعتان دراسة + نصف ساعة راحة
+             */
+            const schedule = [];
+            const days = ['اليوم الأول', 'اليوم الثاني'];
+            const periods = ['الفترة الأولى (8-10 ص)', 'الفترة الثانية (10:30-12:30 م)', 
+                           'الفترة الثالثة (2-4 م)', 'الفترة الرابعة (4:30-6:30 م)',
+                           'الفترة الخامسة (8-10 م)', 'الفترة السادسة (10:30-12 م)'];
+            
+            // توزيع المواد على الفترات
+            let subjectIndex = 0;
+            days.forEach((day, dayIndex) => {
+                const daySchedule = {
+                    day: day,
+                    periods: []
+                };
+                
+                periods.forEach((period, periodIndex) => {
+                    // فترة راحة كل 3 فترات
+                    if (periodIndex === 2 || periodIndex === 5) {
+                        // إضافة فترة مراجعة/استراحة
+                        const restOrReview = periodIndex === 2 ? 
+                            { name: '🍽️ راحة + غداء', priority: 'break' } :
+                            { name: '📝 مراجعة سريعة', priority: 'break' };
+                        
+                        daySchedule.periods.push({
+                            time: period,
+                            ...restOrReview
+                        });
+                    } else {
+                        // اختيار المادة التالية بالدور
+                        const subject = prioritized[subjectIndex % prioritized.length];
+                        daySchedule.periods.push({
+                            time: period,
+                            name: `${subject.icon} ${subject.name}`,
+                            priority: subject.priority,
+                            score: subject.score
+                        });
+                        subjectIndex++;
+                    }
+                });
+                
+                schedule.push(daySchedule);
+            });
+            
+            return schedule;
+        }
+
+        /**
+         * ═══════════════════════════════════════════════════════════════════════════
+         * تنفيذ التحليل الشامل
+         * Execute Comprehensive Analysis
+         * ═══════════════════════════════════════════════════════════════════════════
+         */
+        function performAnalysis() {
+            /**
+             * [عملية التفكير الرئيسية - Main AI Pipeline]
+             * 
+             * الخطوات:
+             * 1. جمع الدرجات من الحقول
+             * 2. التحقق من صحة البيانات
+             * 3. تشغيل محرك الاستدلال
+             * 4. تحليل الروابط
+             * 5. إنشاء الكبسولات
+             * 6. توليد الجدول
+             * 7. عرض النتائج
+             */
+            
+            // جمع الدرجات
+            const scores = {};
+            let hasScores = false;
+            
+            Object.keys(SUBJECTS_DATABASE).forEach(subjectId => {
+                const input = document.getElementById(`score-${subjectId}`);
+                const value = parseInt(input.value);
+                
+                if (!isNaN(value) && value >= 0 && value <= 100) {
+                    scores[subjectId] = value;
+                    hasScores = true;
+                }
+            });
+            
+            // التحقق من وجود درجات
+            if (!hasScores) {
+                alert('يرجى إدخال درجة واحدة على الأقل للتحليل');
+                return;
+            }
+            
+            // تحديث حالة التطبيق
+            appState.scores = scores;
+            appState.analyzed = true;
+            
+            // === تشغيل محركات الذكاء الاصطناعي ===
+            
+            // 1. حساب المهارات المعرفية
+            const cognitiveSkills = calculateCognitiveSkills(scores);
+            
+            // 2. تحليل الروابط بين المواد
+            const connections = analyzeSubjectConnections(scores);
+            
+            // 3. إنشاء كبسولات الإنقاذ
+            const capsules = generateRescueCapsules(scores);
+            
+            // 4. توليد الجدول الدراسي
+            const schedule = generateStudySchedule(scores);
+            
+            // حفظ النتائج
+            appState.analysisResults = {
+                skills: cognitiveSkills,
+                connections: connections,
+                capsules: capsules,
+                schedule: schedule,
+                timestamp: new Date().toISOString()
+            };
+            
+            // === عرض النتائج ===
+            displayStatistics(scores);
+            displayCognitiveSkills(cognitiveSkills);
+            displayConnections(connections);
+            displayRescueCapsules(capsules);
+            displaySchedule(schedule);
+            
+            // تفعيل قسم النتائج
+            document.getElementById('noAnalysis').style.display = 'none';
+            document.getElementById('analysisResults').classList.add('active');
+            
+            document.getElementById('noSchedule').style.display = 'none';
+            document.getElementById('scheduleResults').classList.add('active');
+            
+            // الانتقال لتبويب التحليل
+            showTab('analysis');
+            
+            // حفظ الحالة
+            saveState();
+        }
+
+        /**
+         * ═══════════════════════════════════════════════════════════════════════════
+         * دوال عرض النتائج
+         * Results Display Functions
+         * ═══════════════════════════════════════════════════════════════════════════
+         */
+        
+        function displayStatistics(scores) {
+            const values = Object.values(scores);
+            const avg = Math.round(values.reduce((a, b) => a + b, 0) / values.length);
+            const max = Math.max(...values);
+            const min = Math.min(...values);
+            const belowAvg = values.filter(v => v < 65).length;
+            
+            const grid = document.getElementById('statsGrid');
+            grid.innerHTML = `
+                <div class="stat-card">
+                    <div class="stat-value">${avg}%</div>
+                    <div class="stat-label">المتوسط العام</div>
+                </div>
+                <div class="stat-card success">
+                    <div class="stat-value">${max}%</div>
+                    <div class="stat-label">أعلى درجة</div>
+                </div>
+                <div class="stat-card danger">
+                    <div class="stat-value">${min}%</div>
+                    <div class="stat-label">أدنى درجة</div>
+                </div>
+                <div class="stat-card ${belowAvg > 0 ? 'warning' : 'success'}">
+                    <div class="stat-value">${belowAvg}</div>
+                    <div class="stat-label">مواد تحتاج تحسين</div>
+                </div>
+            `;
+        }
+        
+        function displayCognitiveSkills(skills) {
+            const container = document.getElementById('skillsContainer');
+            container.innerHTML = '';
+            
+            Object.values(skills).forEach(skill => {
+                const item = document.createElement('div');
+                item.className = 'skill-item';
+                item.innerHTML = `
+                    <div class="skill-header">
+                        <span class="skill-name">${skill.name}</span>
+                        <span class="skill-value">${skill.value}%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress ${skill.color}" style="width: ${skill.value}%"></div>
+                    </div>
+                `;
+                container.appendChild(item);
+            });
+        }
+        
+        function displayConnections(connections) {
+            const container = document.getElementById('connectionsContainer');
+            container.innerHTML = '';
+            
+            connections.forEach(conn => {
+                const item = document.createElement('div');
+                item.className = 'connection-item';
+                item.style.borderRightColor = conn.type === 'warning' ? 'var(--warning)' : 
+                                               conn.type === 'danger' ? 'var(--danger)' :
+                                               conn.type === 'success' ? 'var(--success)' : 'var(--info)';
+                item.innerHTML = `
+                    <div class="connection-title">${conn.title}</div>
+                    <div class="connection-desc">${conn.description}</div>
+                `;
+                container.appendChild(item);
+            });
+        }
+        
+        function displayRescueCapsules(capsules) {
+            const container = document.getElementById('rescueContainer');
+            const countBadge = document.getElementById('rescueCount');
+            
+            countBadge.textContent = `${capsules.length} مواد`;
+            
+            if (capsules.length === 0) {
+                container.innerHTML = `
+                    <div class="alert alert-success">
+                        <span>✅</span>
+                        <div>ممتاز! جميع درجاتك فوق 65. استمر في التفوق!</div>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = '';
+            
+            capsules.forEach(capsule => {
+                const card = document.createElement('div');
+                card.className = 'capsule-card';
+                
+                let topicsHTML = '';
+                capsule.topics.forEach(topic => {
+                    topicsHTML += `
+                        <li class="capsule-topic">
+                            <span class="topic-icon">📌</span>
+                            <div class="topic-content">
+                                <h4>${topic.title}</h4>
+                                <p>${topic.description}</p>
+                                <small style="color: var(--warning); font-weight: 500;">💡 ${topic.advice}</small>
+                            </div>
+                        </li>
+                    `;
+                });
+                
+                card.innerHTML = `
+                    <div class="capsule-header">
+                        <span class="capsule-subject">
+                            ${capsule.subject.icon} ${capsule.subject.name}
+                        </span>
+                        <span class="capsule-score">${capsule.score}%</span>
+                    </div>
+                    <div class="capsule-body">
+                        <ul class="capsule-topics">
+                            ${topicsHTML}
+                        </ul>
+                    </div>
+                `;
+                
+                container.appendChild(card);
+            });
+        }
+        
+        function displaySchedule(schedule) {
+            const container = document.getElementById('scheduleContainer');
+            
+            let tableHTML = `
+                <table class="schedule-table">
+                    <thead>
+                        <tr>
+                            <th>الفترة</th>
+                            <th>${schedule[0].day}</th>
+                            <th>${schedule[1].day}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+            
+            for (let i = 0; i < schedule[0].periods.length; i++) {
+                const period1 = schedule[0].periods[i];
+                const period2 = schedule[1].periods[i];
+                
+                tableHTML += `
+                    <tr>
+                        <td><strong>${period1.time}</strong></td>
+                        <td>
+                            <div class="schedule-slot priority-${period1.priority}">
+                                ${period1.name}
+                                ${period1.score ? `<br><small>(${period1.score}%)</small>` : ''}
+                            </div>
+                        </td>
+                        <td>
+                            <div class="schedule-slot priority-${period2.priority}">
+                                ${period2.name}
+                                ${period2.score ? `<br><small>(${period2.score}%)</small>` : ''}
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }
+            
+            tableHTML += '</tbody></table>';
+            container.innerHTML = tableHTML;
+        }
+
+        /**
+         * ═══════════════════════════════════════════════════════════════════════════
+         * قاعدة المعرفة التفاعلية
+         * Interactive Knowledge Base
+         * ═══════════════════════════════════════════════════════════════════════════
+         */
+        function initializeKnowledgeBase() {
+            const tabsContainer = document.getElementById('knowledgeTabs');
+            const contentContainer = document.getElementById('knowledgeContent');
+            
+            let tabsHTML = '';
+            let contentHTML = '';
+            let isFirst = true;
+            
+            Object.values(SUBJECTS_DATABASE).forEach(subject => {
+                // إنشاء التبويب
+                tabsHTML += `
+                    <button class="knowledge-tab ${isFirst ? 'active' : ''}" 
+                            onclick="showKnowledgeTab('${subject.id}')">
+                        ${subject.icon} ${subject.name}
+                    </button>
+                `;
+                
+                // إنشاء المحتوى
+                let topicsHTML = '';
+                subject.topics.forEach(topic => {
+                    topicsHTML += `
+                        <div class="topic-card">
+                            <h4 class="topic-title">${topic.title}</h4>
+                            <p class="topic-desc">${topic.description}</p>
+                        </div>
+                    `;
+                });
+                
+                contentHTML += `
+                    <div class="knowledge-content ${isFirst ? 'active' : ''}" id="knowledge-${subject.id}">
+                        ${topicsHTML}
+                    </div>
+                `;
+                
+                isFirst = false;
+            });
+            
+            tabsContainer.innerHTML = tabsHTML;
+            contentContainer.innerHTML = contentHTML;
+        }
+        
+        function showKnowledgeTab(subjectId) {
+            // إخفاء جميع المحتويات
+            document.querySelectorAll('.knowledge-content').forEach(el => {
+                el.classList.remove('active');
+            });
+            document.querySelectorAll('.knowledge-tab').forEach(el => {
+                el.classList.remove('active');
+            });
+            
+            // إظهار المحتوى المحدد
+            document.getElementById(`knowledge-${subjectId}`).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        /**
+         * ═══════════════════════════════════════════════════════════════════════════
+         * دوال التنقل والتحكم
+         * Navigation and Control Functions
+         * ═══════════════════════════════════════════════════════════════════════════
+         */
+        
+        function showTab(tabId) {
+            // إخفاء جميع التبويبات
+            document.querySelectorAll('.tab-content').forEach(el => {
+                el.classList.remove('active');
+            });
+            document.querySelectorAll('.nav-tab').forEach(el => {
+                el.classList.remove('active');
+            });
+            
+            // إظهار التبويب المحدد
+            document.getElementById(`tab-${tabId}`).classList.add('active');
+            event.target.classList.add('active');
+        }
+        
+        function adjustFontSize(delta) {
+            /**
+             * [إمكانية الوصول - Accessibility]
+             * تعديل حجم الخط للمستخدمين ذوي الاحتياجات الخاصة
+             */
+            appState.fontScale = Math.max(0.8, Math.min(1.4, appState.fontScale + delta));
+            document.documentElement.style.setProperty('--font-scale', appState.fontScale);
+            saveState();
+        }
+        
+        function toggleTheme() {
+            /**
+             * [الوضع الليلي - Dark Mode]
+             * تبديل بين الوضع الفاتح والداكن
+             */
+            appState.currentTheme = appState.currentTheme === 'light' ? 'dark' : 'light';
+            document.documentElement.setAttribute('data-theme', appState.currentTheme);
+            
+            // تحديث الأيقونة والنص
+            const icon = document.getElementById('themeIcon');
+            const text = document.getElementById('themeText');
+            
+            if (appState.currentTheme === 'dark') {
+                icon.textContent = '☀️';
+                text.textContent = 'الوضع الفاتح';
+            } else {
+                icon.textContent = '🌙';
+                text.textContent = 'الوضع الليلي';
+            }
+            
+            saveState();
+        }
+
+        /**
+         * ═══════════════════════════════════════════════════════════════════════════
+         * حفظ واسترجاع الحالة (للعمل بدون إنترنت)
+         * State Persistence (Offline Support)
+         * ═══════════════════════════════════════════════════════════════════════════
+         */
+        
+        function saveState() {
+            try {
+                localStorage.setItem('eduai_state', JSON.stringify(appState));
+            } catch (e) {
+                console.log('Unable to save state');
+            }
+        }
+        
+        function loadSavedState() {
+            try {
+                const saved = localStorage.getItem('eduai_state');
+                if (saved) {
+                    const state = JSON.parse(saved);
+                    
+                    // استعادة إعدادات الواجهة
+                    if (state.fontScale) {
+                        appState.fontScale = state.fontScale;
+                        document.documentElement.style.setProperty('--font-scale', state.fontScale);
+                    }
+                    
+                    if (state.currentTheme === 'dark') {
+                        toggleTheme();
+                    }
+                }
+            } catch (e) {
+                console.log('Unable to load saved state');
+            }
+        }
+
+        /**
+         * ═══════════════════════════════════════════════════════════════════════════
+         * نهاية الكود - End of Code
+         * ═══════════════════════════════════════════════════════════════════════════
+         * 
+         * ملخص عملية التفكير الذكي في هذا النظام:
+         * 
+         * 1. محرك الاستدلال (Heuristic Engine):
+         *    - يستخدم أوزان مُعدّة مسبقاً لربط كل مادة بالمهارات المعرفية
+         *    - يحسب المتوسط المرجح لتحديد مستوى كل مهارة
+         * 
+         * 2. التحليل الترابطي (Cross-Subject Analysis):
+         *    - يطبق قواعد منطقية لاكتشاف العلاقات بين المواد
+         *    - يُنتج توصيات مخصصة بناءً على الأنماط المكتشفة
+         * 
+         * 3. نظام الإنقاذ (Rescue System):
+         *    - يُحدد المواد الضعيفة ويُرتبها حسب الأولوية
+         *    - يُنشئ كبسولات دراسية تحتوي على المحتوى المطلوب
+         * 
+         * 4. مخطط الدراسة (Study Planner):
+         *    - يُوزع الوقت بناءً على أولوية المواد
+         *    - يُراعي فترات الراحة لتحسين الاستيعاب
+         * 
+         * هذا النظام مصمم للمسابقة الوطنية للبرمجة والذكاء الاصطناعي 2026
+         * ═══════════════════════════════════════════════════════════════════════════
+         */
+    </script>
+</body>
+</html>
